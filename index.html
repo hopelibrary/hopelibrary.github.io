@@ -276,6 +276,16 @@ footer p{margin:0;max-width:72ch}
 .news-card .go{margin-top:auto;align-self:flex-end;color:var(--moss);font-size:14px}
 .news-intro{max-width:70ch;color:var(--muted);margin:4px 0 18px}
 .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.news-card .tag{align-self:flex-start;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--moss);border:1px solid currentColor;border-radius:2px;padding:2px 6px}
+.news-card .tag.wake{color:var(--terra)}
+.news-card.wake{border-color:var(--terra);background:color-mix(in srgb,var(--terra) 7%,var(--surface,#fff))}
+.news-sec{display:flex;flex-direction:column;gap:12px;margin:8px 0 26px}
+.news-sec h3{font-family:var(--display);font-weight:var(--dw-bold,800);font-size:22px;margin:0}
+.news-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.pair-arrow{align-self:center;color:var(--moss);font-size:22px}
+.pair-answers{display:flex;flex-direction:column;gap:8px}
+.pair-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+@media (max-width:640px){.news-pair{grid-template-columns:minmax(0,1fr)}.pair-arrow{transform:rotate(90deg);justify-self:center}}
 
 /* ===== v17 theme: sunlit stone (2026-11-17) ===== */
 :root:root:root{
@@ -501,7 +511,7 @@ applyDesign(DESIGN);
 
 
 const I18N={
-en:{tabHome:"Home",tabLumen:"Play Lumen",tabNews:"Solutions news",rowNews:"Solutions in the news",rowNewsSub:"Real stories of people, cities and countries fixing things, picked by hand each week.",newsIntro:"For every bad headline, look for a solution. These are recent stories of people, cities and countries already fixing things, picked by hand each week. Each one links to the original article.",newsEmpty:"The first stories are on their way.",newsLang:{en:"in English",fr:"in French"},tabList:"My list",meter:"From doom to hope",lo:"Doom",hi:"Hope",watched:n=>`${n} watched`,levels:["Deep in doom","Doom lifting","Finding hope","Hopeful","Full of hope"],markWatch:"Mark as watched",isWatched:"✓ Watched",rowWatched:"Watched",toastDown:(d,lv)=>`Hope +${d}% · ${lv}`,toastUp:lv=>`Removed from watched · ${lv}`,search:"Search titles…",tagline:"People are already building the future.",
+en:{tabHome:"Home",tabLumen:"Play Lumen",tabNews:"Solutions news",rowNews:"Solutions in the news",rowNewsSub:"Real stories of people, cities and countries fixing things, picked by hand each week.",newsIntro:"For every bad headline, look for a solution. These are recent stories of people, cities and countries already fixing things, picked by hand each week. Each one links to the original article.",newsEmpty:"The first stories are on their way.",newsLang:{en:"in English",fr:"in French"},newsAll:"All",newsWake:"Wake-up call",newsAnswer:"What's already working",newsIntroWake:"Some bad news matters: it tells us where to act. Each wake-up call is paired with a story of people already answering it.",tabList:"My list",meter:"From doom to hope",lo:"Doom",hi:"Hope",watched:n=>`${n} watched`,levels:["Deep in doom","Doom lifting","Finding hope","Hopeful","Full of hope"],markWatch:"Mark as watched",isWatched:"✓ Watched",rowWatched:"Watched",toastDown:(d,lv)=>`Hope +${d}% · ${lv}`,toastUp:lv=>`Removed from watched · ${lv}`,search:"Search titles…",tagline:"People are already building the future.",
  featured:"Editor's pick",info:"More info",explore:"Watch / explore",add:"＋ My list",onlist:"✓ On my list",
  rowList:"My list",rowPicks:"Editor's picks",rowNew:"New releases",rowNewSub:"Out in 2024 or later.",
  rowQc:"Québec <em>&amp;</em> Canada",rowQcSub:"Films from this land about people already living in balance with it. New titles through November 2026.",
@@ -511,7 +521,7 @@ en:{tabHome:"Home",tabLumen:"Play Lumen",tabNews:"Solutions news",rowNews:"Solut
  allThemes:"All themes",empty:"Nothing matches yet. Try another word or theme.",emptyList:"Your list is empty. Open any title and add it to your list; it stays in this browser.",
  pick:"Pick",qc:"QC",ca:"CA",close:"Close",principle:"Ecological principle",
  credits:"Photo credits",footer:"Hope Library is a catalogue of documentaries, films and series that show a livable, beautiful future is being built right now. Photos come from Wikimedia Commons under free licences and show the people, places or subjects of each title, never official posters; titles without a photo get a drawn cover. Links go to official sites where possible, otherwise Wikipedia. Your list is saved in this browser only."},
-fr:{tabHome:"Accueil",tabLumen:"Jouer à Lumen",tabNews:"Nouvelles de solutions",rowNews:"Des solutions dans l'actualité",rowNewsSub:"De vraies histoires de gens, de villes et de pays qui règlent des problèmes, choisies à la main chaque semaine.",newsIntro:"Pour chaque mauvaise nouvelle, cherchez une solution. Voici des histoires récentes de gens, de villes et de pays qui règlent déjà des problèmes, choisies à la main chaque semaine. Chacune renvoie à l'article d'origine.",newsEmpty:"Les premières histoires arrivent bientôt.",newsLang:{en:"en anglais",fr:"en français"},tabList:"Ma liste",meter:"De la fin du monde à l'espoir",lo:"Fin du monde",hi:"Espoir",watched:n=>`${n} vu${n>1?"s":""}`,levels:["En pleine fin du monde","Le ciel s'éclaircit","L'espoir revient","Plein d'espoir","Débordant d'espoir"],markWatch:"Marquer comme vu",isWatched:"✓ Vu",rowWatched:"Déjà vus",toastDown:(d,lv)=>`Espoir +${d} % · ${lv}`,toastUp:lv=>`Retiré des titres vus · ${lv}`,search:"Chercher un titre…",tagline:"Des gens construisent déjà l'avenir.",
+fr:{tabHome:"Accueil",tabLumen:"Jouer à Lumen",tabNews:"Nouvelles de solutions",rowNews:"Des solutions dans l'actualité",rowNewsSub:"De vraies histoires de gens, de villes et de pays qui règlent des problèmes, choisies à la main chaque semaine.",newsIntro:"Pour chaque mauvaise nouvelle, cherchez une solution. Voici des histoires récentes de gens, de villes et de pays qui règlent déjà des problèmes, choisies à la main chaque semaine. Chacune renvoie à l'article d'origine.",newsEmpty:"Les premières histoires arrivent bientôt.",newsLang:{en:"en anglais",fr:"en français"},newsAll:"Tout",newsWake:"Signal d'alarme",newsAnswer:"Ce qui marche déjà",newsIntroWake:"Certaines mauvaises nouvelles comptent : elles montrent où agir. Chaque signal d'alarme est jumelé à une histoire de gens qui y répondent déjà.",tabList:"Ma liste",meter:"De la fin du monde à l'espoir",lo:"Fin du monde",hi:"Espoir",watched:n=>`${n} vu${n>1?"s":""}`,levels:["En pleine fin du monde","Le ciel s'éclaircit","L'espoir revient","Plein d'espoir","Débordant d'espoir"],markWatch:"Marquer comme vu",isWatched:"✓ Vu",rowWatched:"Déjà vus",toastDown:(d,lv)=>`Espoir +${d} % · ${lv}`,toastUp:lv=>`Retiré des titres vus · ${lv}`,search:"Chercher un titre…",tagline:"Des gens construisent déjà l'avenir.",
  featured:"Coup de cœur",info:"Plus d'infos",explore:"Regarder / découvrir",add:"＋ Ma liste",onlist:"✓ Dans ma liste",
  rowList:"Ma liste",rowPicks:"Coups de cœur de la rédaction",rowNew:"Nouveautés",rowNewSub:"Sortis en 2024 ou après.",
  rowQc:"Québec <em>et</em> Canada",rowQcSub:"Des films d'ici sur des gens qui vivent déjà en équilibre avec le territoire, chacun associé au principe écologique qu'il illustre. De nouveaux titres jusqu'en novembre 2026.",
@@ -956,27 +966,52 @@ window.addEventListener("resize",()=>document.querySelectorAll(".scroller").forE
 if(location.hash==="#story")state.view="story";
 /* About page hidden in Vasis (2026-11-25) */
 window.addEventListener("hashchange",()=>{const want=location.hash==="#story"?"story":location.hash==="#about"?"home":((state.view==="story"||state.view==="about")?"home":state.view);if(want!==state.view){state.view=want;show();window.scrollTo({top:0})}});
-/* solutions news: stories picked by hand each week, kept in news/published.json */
+/* solutions news: stories picked by hand each week, kept in news/published.json.
+   Each story has a category (cat). A few important bad-news stories (kind "wakeup") are shown,
+   each paired with the solution stories that answer it (answers: list of their urls). */
 let NEWS=[];
+const NEWS_CATS={
+  en:{energy:"Energy",sinks:"Carbon sinks",food:"Agriculture & food",nature:"Nature & wildlife",ocean:"Oceans & water",cities:"Cities, buildings & transport",resilience:"Resilience",waste:"Waste & pollution",policy:"Law & policy"},
+  fr:{energy:"Énergie",sinks:"Puits de carbone",food:"Agriculture et alimentation",nature:"Nature et faune",ocean:"Océans et eau",cities:"Villes, bâtiments et transport",resilience:"Résilience",waste:"Déchets et pollution",policy:"Droit et politiques"}};
 fetch("news/published.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(d=>{NEWS=Array.isArray(d)?d:[];show()}).catch(()=>{});
 const newsTitle=n=>n.title||(state.lang==="fr"?(n.title_fr||n.title_en):(n.title_en||n.title_fr));
 const newsDate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString(state.lang==="fr"?"fr-CA":"en-CA",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
-function newsCard(n){
+const newsCat=n=>(NEWS_CATS[state.lang]||NEWS_CATS.en)[n.cat]||"";
+let newsFilter=null;
+function newsCard(n,withCat){
   const other=n.lang&&n.lang!==state.lang?` · ${esc(T().newsLang[n.lang]||n.lang)}`:"";
-  return `<a class="news-card" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="mono src">${esc(n.source)} · ${esc(newsDate(n.date))}${other}</span><b>${esc(newsTitle(n))}</b><span class="go" aria-hidden="true">↗</span></a>`;
+  const wake=n.kind==="wakeup";
+  const label=wake?`<span class="mono tag wake">${esc(T().newsWake)}</span>`:(withCat&&n.cat?`<span class="mono tag">${esc(newsCat(n))}</span>`:"");
+  return `<a class="news-card${wake?" wake":""}" href="${esc(n.url)}" target="_blank" rel="noopener">${label}<span class="mono src">${esc(n.source)} · ${esc(newsDate(n.date))}${other}</span><b>${esc(newsTitle(n))}</b><span class="go" aria-hidden="true">↗</span></a>`;
 }
+const solutions=()=>NEWS.filter(n=>n.kind!=="wakeup");
 function newsRow(){
-  if(!NEWS.length)return"";
+  const g=solutions();
+  if(!g.length)return"";
   return `<section class="row" aria-label="${esc(T().rowNews)}">
     <div class="row-h gut"><div><h2>${esc(T().rowNews)}</h2><p>${esc(T().rowNewsSub)}</p></div>${NEWS.length>4?`<button class="seeall" data-go="news">${T().seeall}</button>`:""}</div>
-    <div class="rail"><button class="arrow l" data-scroll="-1" aria-label="Previous" hidden>‹</button><div class="scroller news gut">${NEWS.slice(0,10).map(newsCard).join("")}</div><button class="arrow r" data-scroll="1" aria-label="Next">›</button></div>
+    <div class="rail"><button class="arrow l" data-scroll="-1" aria-label="Previous" hidden>‹</button><div class="scroller news gut">${g.slice(0,10).map(n=>newsCard(n,true)).join("")}</div><button class="arrow r" data-scroll="1" aria-label="Next">›</button></div>
   </section>`;
 }
-function renderNews(){
-  $("gridview").innerHTML=`<div class="gv-h"><button class="back" data-go="home">${T().back}</button><h2>${esc(T().tabNews)}</h2><span class="n">${NEWS.length}</span></div>
-   <p class="news-intro">${esc(T().newsIntro)}</p>
-   ${NEWS.length?`<div class="news-grid">${NEWS.map(newsCard).join("")}</div>`:`<div class="empty">${esc(T().newsEmpty)}</div>`}`;
+function newsSection(cat,items){
+  const wakes=items.filter(n=>n.kind==="wakeup"),used=new Set();
+  const pairs=wakes.map(w=>{const ans=(w.answers||[]).map(u=>NEWS.find(n=>n.url===u)).filter(Boolean);ans.forEach(a=>used.add(a.url));
+    return `<div class="news-pair">${newsCard(w)}<div class="pair-arrow" aria-hidden="true">→</div><div class="pair-answers"><span class="mono pair-label">${esc(T().newsAnswer)}</span>${ans.map(a=>newsCard(a)).join("")}</div></div>`}).join("");
+  const rest=items.filter(n=>n.kind!=="wakeup"&&!used.has(n.url));
+  return `<section class="news-sec"><h3>${esc((NEWS_CATS[state.lang]||NEWS_CATS.en)[cat]||cat)}</h3>${pairs}${rest.length?`<div class="news-grid">${rest.map(n=>newsCard(n)).join("")}</div>`:""}</section>`;
 }
+function renderNews(){
+  const order=Object.keys(NEWS_CATS.en),cats=order.filter(c=>NEWS.some(n=>n.cat===c));
+  if(newsFilter&&!cats.includes(newsFilter))newsFilter=null;
+  const shown=newsFilter?[newsFilter]:cats;
+  const other=NEWS.filter(n=>!order.includes(n.cat));
+  const chips=cats.length>1?`<div class="chips" role="group" aria-label="Categories"><button class="chip" data-news-cat="" aria-pressed="${!newsFilter}">${esc(T().newsAll)}</button>${cats.map(c=>`<button class="chip" data-news-cat="${c}" aria-pressed="${newsFilter===c}">${esc(NEWS_CATS[state.lang][c])}</button>`).join("")}</div>`:"";
+  const hasWake=NEWS.some(n=>n.kind==="wakeup");
+  $("gridview").innerHTML=`<div class="gv-h"><button class="back" data-go="home">${T().back}</button><h2>${esc(T().tabNews)}</h2><span class="n">${NEWS.length}</span></div>
+   <p class="news-intro">${esc(T().newsIntro)}${hasWake?" "+esc(T().newsIntroWake):""}</p>${chips}
+   ${NEWS.length?shown.map(c=>newsSection(c,NEWS.filter(n=>n.cat===c))).join("")+(!newsFilter&&other.length?`<section class="news-sec"><div class="news-grid">${other.map(n=>newsCard(n)).join("")}</div></section>`:""):`<div class="empty">${esc(T().newsEmpty)}</div>`}`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-news-cat]");if(!b)return;newsFilter=b.dataset.newsCat||null;renderNews()});
 
 renderAll();startBill();
 </script>

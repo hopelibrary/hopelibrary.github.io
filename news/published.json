@@ -5,7 +5,9 @@
   "source": "Canary Media",
   "lang": "en",
   "date": "2026-12-01",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "cities",
+  "kind": "solution"
  },
  {
   "title": "Why climate lawsuits in Canada keep winning ground, one case at a time",
@@ -13,7 +15,9 @@
   "source": "The Optimist Daily",
   "lang": "en",
   "date": "2026-11-30",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "policy",
+  "kind": "solution"
  },
  {
   "title": "Solar is coming for the No. 2 spot on China’s grid",
@@ -21,7 +25,9 @@
   "source": "Canary Media",
   "lang": "en",
   "date": "2026-11-27",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "energy",
+  "kind": "solution"
  },
  {
   "title": "The Portlanders Turning Rescued Food Into Restaurant-Quality Meals",
@@ -29,7 +35,9 @@
   "source": "Reasons to be Cheerful",
   "lang": "en",
   "date": "2026-11-26",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "food",
+  "kind": "solution"
  },
  {
   "title": "Riding with gauchos: Patagonia’s cowboy conservationists",
@@ -37,7 +45,9 @@
   "source": "Imagine5",
   "lang": "en",
   "date": "2026-11-25",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "nature",
+  "kind": "solution"
  },
  {
   "title": "One-of-a-Kind Refuge to 200,000 Walrus Protected Forever in Alaska",
@@ -45,7 +55,9 @@
   "source": "Good News Network",
   "lang": "en",
   "date": "2026-11-23",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "nature",
+  "kind": "solution"
  },
  {
   "title": "Montreal Is Harnessing Soothing Ocean Sounds to Combat Traffic Noise",
@@ -53,7 +65,9 @@
   "source": "Reasons to be Cheerful",
   "lang": "en",
   "date": "2026-11-20",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "cities",
+  "kind": "solution"
  },
  {
   "title": "Dans le Tarn, un pressoir itinérant fait vivre les pommes anciennes",
@@ -61,7 +75,9 @@
   "source": "Kaizen",
   "lang": "fr",
   "date": "2026-11-20",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "food",
+  "kind": "solution"
  },
  {
   "title": "Wind power has a trash problem. A lightning-fast fix turns old blades into new ones",
@@ -69,7 +85,9 @@
   "source": "Anthropocene Magazine",
   "lang": "en",
   "date": "2026-11-19",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "waste",
+  "kind": "solution"
  },
  {
   "title": "30% Drop in Levels of Forever Chemicals in England’s Rivers, 49% in Fish – ‘Brilliant to See’",
@@ -77,7 +95,9 @@
   "source": "Good News Network",
   "lang": "en",
   "date": "2026-11-16",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "waste",
+  "kind": "solution"
  },
  {
   "title": "Two of the ‘Last Wild Ecosystems’ Untouched by Humans Are Declared New Sanctuaries",
@@ -85,7 +105,9 @@
   "source": "Good News Network",
   "lang": "en",
   "date": "2026-11-14",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "ocean",
+  "kind": "solution"
  },
  {
   "title": "Brazil Expands Protected Area for ‘One of the Richest and Most Sensitive Biomes on the Planet’",
@@ -93,7 +115,9 @@
   "source": "Good News Network",
   "lang": "en",
   "date": "2026-11-04",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "nature",
+  "kind": "solution"
  },
  {
   "title": "Massive Public Transit Win in Chicago Shows the Power of Grassroots Coalitions",
@@ -101,7 +125,9 @@
   "source": "YES! Magazine",
   "lang": "en",
   "date": "2026-10-23",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "cities",
+  "kind": "solution"
  },
  {
   "title": "‘World’s Largest Deforestation Project’ Halted Early, Saving Potentially 4 Million Acres",
@@ -109,7 +135,9 @@
   "source": "Good News Network",
   "lang": "en",
   "date": "2026-10-22",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "sinks",
+  "kind": "solution"
  },
  {
   "title": "Samoan Island Witnesses Explosion of Native Wildlife Following Removal of Invasive Rats and Pigs",
@@ -117,6 +145,8 @@
   "source": "Good News Network",
   "lang": "en",
   "date": "2026-10-22",
-  "added": "2026-12-01"
+  "added": "2026-12-01",
+  "cat": "nature",
+  "kind": "solution"
  }
 ]
