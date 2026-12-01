@@ -46,5 +46,11 @@
     "url": "https://www.goodplanet.info/feed/",
     "lang": "fr",
     "filter": true
+  },
+  {
+    "name": "Imagine5",
+    "url": "https://imagine5.com/feed/news/",
+    "lang": "en",
+    "filter": true
   }
 ]

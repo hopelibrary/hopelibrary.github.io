@@ -959,7 +959,7 @@ window.addEventListener("hashchange",()=>{const want=location.hash==="#story"?"s
 /* solutions news: stories picked by hand each week, kept in news/published.json */
 let NEWS=[];
 fetch("news/published.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(d=>{NEWS=Array.isArray(d)?d:[];show()}).catch(()=>{});
-const newsTitle=n=>state.lang==="fr"?(n.title_fr||n.title_en):(n.title_en||n.title_fr);
+const newsTitle=n=>n.title||(state.lang==="fr"?(n.title_fr||n.title_en):(n.title_en||n.title_fr));
 const newsDate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString(state.lang==="fr"?"fr-CA":"en-CA",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
 function newsCard(n){
   const other=n.lang&&n.lang!==state.lang?` · ${esc(T().newsLang[n.lang]||n.lang)}`:"";
