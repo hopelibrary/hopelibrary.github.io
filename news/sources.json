@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Reasons to be Cheerful",
+    "url": "https://reasonstobecheerful.world/feed/",
+    "lang": "en",
+    "filter": true
+  },
+  {
+    "name": "Canary Media",
+    "url": "https://www.canarymedia.com/rss.rss",
+    "lang": "en",
+    "filter": false
+  },
+  {
+    "name": "Good News Network",
+    "url": "https://www.goodnewsnetwork.org/category/news/earth/feed/",
+    "lang": "en",
+    "filter": false
+  },
+  {
+    "name": "Anthropocene Magazine",
+    "url": "https://www.anthropocenemagazine.org/feed/",
+    "lang": "en",
+    "filter": false
+  },
+  {
+    "name": "YES! Magazine",
+    "url": "https://www.yesmagazine.org/feed",
+    "lang": "en",
+    "filter": true
+  },
+  {
+    "name": "The Optimist Daily",
+    "url": "https://www.optimistdaily.com/feed/",
+    "lang": "en",
+    "filter": true
+  },
+  {
+    "name": "Kaizen",
+    "url": "https://www.kaizen-magazine.com/feed/",
+    "lang": "fr",
+    "filter": true
+  },
+  {
+    "name": "GoodPlanet mag'",
+    "url": "https://www.goodplanet.info/feed/",
+    "lang": "fr",
+    "filter": true
+  }
+]

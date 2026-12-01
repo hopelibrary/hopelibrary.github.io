@@ -266,6 +266,17 @@ footer p{margin:0;max-width:72ch}
   .dots{bottom:22px}
 }
 
+/* ===== solutions news ===== */
+.scroller.news{grid-auto-columns:minmax(250px,300px)}
+.news-card{display:flex;flex-direction:column;gap:8px;min-height:150px;padding:16px 18px;border:1px solid var(--line);border-radius:4px;background:var(--surface,#fff);color:var(--ink);text-decoration:none;position:relative}
+.news-card:hover{border-color:var(--moss)}
+.news-card:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
+.news-card .src{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.news-card b{font-family:var(--display);font-weight:var(--dw-semi,600);font-size:18px;line-height:1.25;text-wrap:balance}
+.news-card .go{margin-top:auto;align-self:flex-end;color:var(--moss);font-size:14px}
+.news-intro{max-width:70ch;color:var(--muted);margin:4px 0 18px}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+
 /* ===== v17 theme: sunlit stone (2026-11-17) ===== */
 :root:root:root{
   color-scheme:light;
@@ -490,7 +501,7 @@ applyDesign(DESIGN);
 
 
 const I18N={
-en:{tabHome:"Home",tabLumen:"Play Lumen",tabList:"My list",meter:"From doom to hope",lo:"Doom",hi:"Hope",watched:n=>`${n} watched`,levels:["Deep in doom","Doom lifting","Finding hope","Hopeful","Full of hope"],markWatch:"Mark as watched",isWatched:"✓ Watched",rowWatched:"Watched",toastDown:(d,lv)=>`Hope +${d}% · ${lv}`,toastUp:lv=>`Removed from watched · ${lv}`,search:"Search titles…",tagline:"People are already building the future.",
+en:{tabHome:"Home",tabLumen:"Play Lumen",tabNews:"Solutions news",rowNews:"Solutions in the news",rowNewsSub:"Real stories of people, cities and countries fixing things, picked by hand each week.",newsIntro:"For every bad headline, look for a solution. These are recent stories of people, cities and countries already fixing things, picked by hand each week. Each one links to the original article.",newsEmpty:"The first stories are on their way.",newsLang:{en:"in English",fr:"in French"},tabList:"My list",meter:"From doom to hope",lo:"Doom",hi:"Hope",watched:n=>`${n} watched`,levels:["Deep in doom","Doom lifting","Finding hope","Hopeful","Full of hope"],markWatch:"Mark as watched",isWatched:"✓ Watched",rowWatched:"Watched",toastDown:(d,lv)=>`Hope +${d}% · ${lv}`,toastUp:lv=>`Removed from watched · ${lv}`,search:"Search titles…",tagline:"People are already building the future.",
  featured:"Editor's pick",info:"More info",explore:"Watch / explore",add:"＋ My list",onlist:"✓ On my list",
  rowList:"My list",rowPicks:"Editor's picks",rowNew:"New releases",rowNewSub:"Out in 2024 or later.",
  rowQc:"Québec <em>&amp;</em> Canada",rowQcSub:"Films from this land about people already living in balance with it. New titles through November 2026.",
@@ -500,7 +511,7 @@ en:{tabHome:"Home",tabLumen:"Play Lumen",tabList:"My list",meter:"From doom to h
  allThemes:"All themes",empty:"Nothing matches yet. Try another word or theme.",emptyList:"Your list is empty. Open any title and add it to your list; it stays in this browser.",
  pick:"Pick",qc:"QC",ca:"CA",close:"Close",principle:"Ecological principle",
  credits:"Photo credits",footer:"Hope Library is a catalogue of documentaries, films and series that show a livable, beautiful future is being built right now. Photos come from Wikimedia Commons under free licences and show the people, places or subjects of each title, never official posters; titles without a photo get a drawn cover. Links go to official sites where possible, otherwise Wikipedia. Your list is saved in this browser only."},
-fr:{tabHome:"Accueil",tabLumen:"Jouer à Lumen",tabList:"Ma liste",meter:"De la fin du monde à l'espoir",lo:"Fin du monde",hi:"Espoir",watched:n=>`${n} vu${n>1?"s":""}`,levels:["En pleine fin du monde","Le ciel s'éclaircit","L'espoir revient","Plein d'espoir","Débordant d'espoir"],markWatch:"Marquer comme vu",isWatched:"✓ Vu",rowWatched:"Déjà vus",toastDown:(d,lv)=>`Espoir +${d} % · ${lv}`,toastUp:lv=>`Retiré des titres vus · ${lv}`,search:"Chercher un titre…",tagline:"Des gens construisent déjà l'avenir.",
+fr:{tabHome:"Accueil",tabLumen:"Jouer à Lumen",tabNews:"Nouvelles de solutions",rowNews:"Des solutions dans l'actualité",rowNewsSub:"De vraies histoires de gens, de villes et de pays qui règlent des problèmes, choisies à la main chaque semaine.",newsIntro:"Pour chaque mauvaise nouvelle, cherchez une solution. Voici des histoires récentes de gens, de villes et de pays qui règlent déjà des problèmes, choisies à la main chaque semaine. Chacune renvoie à l'article d'origine.",newsEmpty:"Les premières histoires arrivent bientôt.",newsLang:{en:"en anglais",fr:"en français"},tabList:"Ma liste",meter:"De la fin du monde à l'espoir",lo:"Fin du monde",hi:"Espoir",watched:n=>`${n} vu${n>1?"s":""}`,levels:["En pleine fin du monde","Le ciel s'éclaircit","L'espoir revient","Plein d'espoir","Débordant d'espoir"],markWatch:"Marquer comme vu",isWatched:"✓ Vu",rowWatched:"Déjà vus",toastDown:(d,lv)=>`Espoir +${d} % · ${lv}`,toastUp:lv=>`Retiré des titres vus · ${lv}`,search:"Chercher un titre…",tagline:"Des gens construisent déjà l'avenir.",
  featured:"Coup de cœur",info:"Plus d'infos",explore:"Regarder / découvrir",add:"＋ Ma liste",onlist:"✓ Dans ma liste",
  rowList:"Ma liste",rowPicks:"Coups de cœur de la rédaction",rowNew:"Nouveautés",rowNewSub:"Sortis en 2024 ou après.",
  rowQc:"Québec <em>et</em> Canada",rowQcSub:"Des films d'ici sur des gens qui vivent déjà en équilibre avec le territoire, chacun associé au principe écologique qu'il illustre. De nouveaux titres jusqu'en novembre 2026.",
@@ -607,7 +618,7 @@ function renderRows(){
     return `<section class="row ${cls||""}" aria-label="${esc(h.replace(/<[^>]+>/g,""))}">
       <div class="row-h gut"><div><h2>${h}</h2>${sub?`<p>${esc(sub)}</p>`:""}</div>${g.length>4&&id!=="list"?`<button class="seeall" data-see="${esc(id)}">${T().seeall}</button>`:id==="list"?`<button class="seeall" data-see="list">${T().seeall}</button>`:""}</div>
       <div class="rail"><button class="arrow l" data-scroll="-1" aria-label="Previous" hidden>‹</button><div class="scroller gut">${g.map(tile).join("")}</div><button class="arrow r" data-scroll="1" aria-label="Next">›</button></div>
-    </section>${id==="picks"?storyPromo():""}`}).join("");
+    </section>${id==="picks"?storyPromo()+newsRow():""}`}).join("");
   const quotes=QUOTES.length?`<section class="row gut"><div class="row-h"><h2>${esc(T().rowQuotes)}</h2></div>${QUOTES.map(q=>`<blockquote style="margin:0;border-left:3px solid var(--terra);padding-left:16px;font-style:italic;font-size:20px">${esc(state.lang==="fr"&&q.fr?q.fr:q.text)}<br><cite class="mono" style="font-style:normal;color:var(--muted)">${esc(q.by)}</cite></blockquote>`).join("")}</section>`:"";
   $("rows").innerHTML=out+quotes;
   document.querySelectorAll(".scroller").forEach(sc=>{sc.addEventListener("scroll",()=>arrows(sc),{passive:true});arrows(sc)});
@@ -661,7 +672,7 @@ function renderGrid(){
 /* tabs */
 function renderTabs(){
   const tc={};ITEMS.forEach(i=>tc[i.t]=(tc[i.t]||0)+1);
-  const tabs=[["home",T().tabHome],["story",STORY[state.lang].tab],["link:"+(state.lang==="fr"?"lumen/fr/":"lumen/"),T().tabLumen],...Object.keys(TYPES.en).map(t=>["type:"+t,TYPES[state.lang][t]]),["list",T().tabList,saved.size]];
+  const tabs=[["home",T().tabHome],["story",STORY[state.lang].tab],...(NEWS.length?[["news",T().tabNews]]:[]),["link:"+(state.lang==="fr"?"lumen/fr/":"lumen/"),T().tabLumen],...Object.keys(TYPES.en).map(t=>["type:"+t,TYPES[state.lang][t]]),["list",T().tabList,saved.size]];
   $("tabs").innerHTML=tabs.map(([v,l,c])=>v.startsWith("link:")?`<a class="tab" href="${v.slice(5)}">${esc(l)}</a>`:`<button class="tab" data-go="${v}" ${state.view===v?'aria-current="page"':""}>${esc(l)}${c!=null?` <span class="c">${c}</span>`:""}</button>`).join("");
 }
 
@@ -905,7 +916,7 @@ function show(){
   $("homeview").hidden=!home;$("gridview").hidden=home||story||about;$("storyview").hidden=!story;$("aboutview").hidden=!about;
   $("q").style.display=(story||about)?"none":"";
   renderTabs();
-  if(home){renderBill();renderRows()}else if(story)renderStory();else if(about)renderAbout();else renderGrid();
+  if(home){renderBill();renderRows()}else if(story)renderStory();else if(about)renderAbout();else if(v==="news")renderNews();else renderGrid();
 }
 function syncHash(){try{const h={story:"#story",about:"#about"}[state.view];if(h){if(location.hash!==h)location.hash=h.slice(1)}else if(location.hash==="#story"||location.hash==="#about")history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 function go(v){state.view=v;state.theme=null;if(v!=="search"){state.q="";$("q").value=""}syncHash();show();window.scrollTo({top:0})}
@@ -945,6 +956,28 @@ window.addEventListener("resize",()=>document.querySelectorAll(".scroller").forE
 if(location.hash==="#story")state.view="story";
 /* About page hidden in Vasis (2026-11-25) */
 window.addEventListener("hashchange",()=>{const want=location.hash==="#story"?"story":location.hash==="#about"?"home":((state.view==="story"||state.view==="about")?"home":state.view);if(want!==state.view){state.view=want;show();window.scrollTo({top:0})}});
+/* solutions news: stories picked by hand each week, kept in news/published.json */
+let NEWS=[];
+fetch("news/published.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(d=>{NEWS=Array.isArray(d)?d:[];show()}).catch(()=>{});
+const newsTitle=n=>state.lang==="fr"?(n.title_fr||n.title_en):(n.title_en||n.title_fr);
+const newsDate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString(state.lang==="fr"?"fr-CA":"en-CA",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
+function newsCard(n){
+  const other=n.lang&&n.lang!==state.lang?` · ${esc(T().newsLang[n.lang]||n.lang)}`:"";
+  return `<a class="news-card" href="${esc(n.url)}" target="_blank" rel="noopener"><span class="mono src">${esc(n.source)} · ${esc(newsDate(n.date))}${other}</span><b>${esc(newsTitle(n))}</b><span class="go" aria-hidden="true">↗</span></a>`;
+}
+function newsRow(){
+  if(!NEWS.length)return"";
+  return `<section class="row" aria-label="${esc(T().rowNews)}">
+    <div class="row-h gut"><div><h2>${esc(T().rowNews)}</h2><p>${esc(T().rowNewsSub)}</p></div>${NEWS.length>4?`<button class="seeall" data-go="news">${T().seeall}</button>`:""}</div>
+    <div class="rail"><button class="arrow l" data-scroll="-1" aria-label="Previous" hidden>‹</button><div class="scroller news gut">${NEWS.slice(0,10).map(newsCard).join("")}</div><button class="arrow r" data-scroll="1" aria-label="Next">›</button></div>
+  </section>`;
+}
+function renderNews(){
+  $("gridview").innerHTML=`<div class="gv-h"><button class="back" data-go="home">${T().back}</button><h2>${esc(T().tabNews)}</h2><span class="n">${NEWS.length}</span></div>
+   <p class="news-intro">${esc(T().newsIntro)}</p>
+   ${NEWS.length?`<div class="news-grid">${NEWS.map(newsCard).join("")}</div>`:`<div class="empty">${esc(T().newsEmpty)}</div>`}`;
+}
+
 renderAll();startBill();
 </script>
 
